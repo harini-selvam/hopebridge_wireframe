@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HopeBridge — Social Welfare, NGO Collaboration & Donation Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0F766E',
+              hover: '#115E59',
+              light: '#14B8A6',
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+            },
+            coral: {
+              DEFAULT: '#EA580C',
+              hover: '#C2410C',
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chennai-map {
+      background-color: #E2E8F0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.8) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255,255,255,0.8) 2px, transparent 2px),
+        radial-gradient(circle at 20% 35%, rgba(167, 243, 208, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 82% 25%, rgba(125, 211, 252, 0.55) 0%, transparent 38%),
+        radial-gradient(circle at 75% 78%, rgba(186, 230, 253, 0.6) 0%, transparent 35%);
+      background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    @keyframes pinPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .pin-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(15, 118, 110, 0.45);
+      animation: pinPulse 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ==================== 1. AUTHENTICATION VIEW (SIGN IN / REGISTER) ==================== -->
+  <div id="authView" class="min-h-screen flex flex-col lg:flex-row bg-white">
+    <!-- Left Brand / Impact Panel -->
+    <div class="lg:w-1/2 bg-gradient-to-br from-[#0F766E] via-[#115E59] to-[#0D4A46] text-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-2xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-coral/20 blur-3xl"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shadow-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-2xl font-extrabold tracking-tight">HopeBridge</span>
+          <p class="text-xs text-teal-100/90 font-medium">Social Welfare & NGO Collaboration</p>
+        </div>
+      </div>
+
+      <div class="relative z-10 my-10 lg:my-0 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-teal-50">
+          <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+          Serving Chennai & Tamil Nadu Communities
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          Bridging Verified NGOs with Real Community Need.
+        </h1>
+        <p class="text-teal-50/90 text-sm sm:text-base leading-relaxed max-w-lg">
+          One trusted platform to verify NGOs, manage fundraising campaigns, track 80G donations, coordinate volunteers, and deliver timely assistance to beneficiaries.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-lg">
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold">142+</div>
+            <div class="text-xs text-teal-100/80 mt-0.5">Verified NGOs</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold">₹4.8 Cr</div>
+            <div class="text-xs text-teal-100/80 mt-0.5">Tracked Donations</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-extrabold">6,400+</div>
+            <div class="text-xs text-teal-100/80 mt-0.5">Active Volunteers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 text-xs text-teal-100/75 flex flex-wrap items-center justify-between gap-2">
+        <span>© 2026 HopeBridge Foundation</span>
+        <span>Verified · Transparent · Role-Based Access</span>
+      </div>
+    </div>
+
+    <!-- Right Auth Card -->
+    <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-slate-50">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-8 fade-in">
+        <!-- Segmented Toggle -->
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl mb-6">
+          <button id="authTabLogin" onclick="setAuthMode('login')" class="py-2.5 text-sm font-semibold rounded-lg transition bg-white text-slate-900 shadow-sm">
+            Sign In
+          </button>
+          <button id="authTabRegister" onclick="setAuthMode('register')" class="py-2.5 text-sm font-semibold rounded-lg transition text-slate-500 hover:text-slate-800">
+            Create Account
+          </button>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-900">Welcome back</h2>
+            <p class="text-xs text-slate-500 mt-1">Sign in to access your role-based HopeBridge portal.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+            <input id="loginEmail" type="email" required value="harini.selvam@hopebridge.in" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand transition" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700">Password</label>
+              <button type="button" onclick="showToast('Password reset link sent to your email')" class="text-[11px] font-semibold text-brand hover:underline">Forgot password?</button>
+            </div>
+            <input id="loginPassword" type="password" required value="••••••••" placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Select Role</label>
+            <select id="loginRole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand transition">
+              <option value="donor">Donor</option>
+              <option value="ngo">NGO Partner</option>
+              <option value="admin">Administrator</option>
+              <option value="volunteer">Volunteer</option>
+              <option value="beneficiary">Beneficiary</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm shadow-md shadow-brand/20 transition">
+            Sign In to HopeBridge
+          </button>
+
+          <div class="pt-4 border-t border-slate-100">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center mb-3">Quick Demo Access</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" onclick="demoLogin('admin')" class="px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand text-slate-700 transition">Demo Admin</button>
+              <button type="button" onclick="demoLogin('ngo')" class="px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand text-slate-700 transition">Demo NGO</button>
+              <button type="button" onclick="demoLogin('donor')" class="px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-brand-50 text-brand border border-brand-200 hover:bg-brand-100 transition">Demo Donor</button>
+              <button type="button" onclick="demoLogin('volunteer')" class="px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand text-slate-700 transition">Demo Volunteer</button>
+              <button type="button" onclick="demoLogin('beneficiary')" class="col-span-2 px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-coral-50 hover:bg-coral-100 text-coral border border-coral-100 transition">Demo Beneficiary</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- REGISTRATION FORM -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-900">Create your account</h2>
+            <p class="text-xs text-slate-500 mt-1">Join as a Donor, Volunteer, Beneficiary, NGO, or Admin.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <input id="regName" type="text" required placeholder="e.g., Priya Raman" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+              <input id="regPhone" type="tel" required placeholder="+91 98400 00000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+            <input id="regEmail" type="email" required placeholder="priya@example.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Account Role</label>
+            <select id="regRole" onchange="toggleNgoRegFields()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand">
+              <option value="donor">Donor</option>
+              <option value="volunteer">Volunteer</option>
+              <option value="beneficiary">Beneficiary</option>
+              <option value="ngo">NGO (Requires Verification)</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+
+          <!-- Role-Specific Fields: NGO -->
+          <div id="ngoExtraFields" class="hidden space-y-3 p-3.5 rounded-xl bg-brand-50/70 border border-brand-200">
+            <div class="text-[11px] font-bold text-brand uppercase tracking-wide">NGO Verification Details</div>
+            <input id="regNgoName" type="text" placeholder="Registered NGO Name" class="w-full px-3 py-2 rounded-lg border border-brand-200 text-xs bg-white focus:outline-none focus:border-brand" />
+            <input id="regNgoId" type="text" placeholder="Darpan / Trust Reg. No (e.g., TN/2026/0412)" class="w-full px-3 py-2 rounded-lg border border-brand-200 text-xs bg-white focus:outline-none focus:border-brand" />
+            <label class="block border border-dashed border-brand/50 rounded-lg p-3 text-center bg-white cursor-pointer hover:bg-brand-50 transition">
+              <span class="text-xs font-semibold text-brand">Upload Registration Certificate (PDF)</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5">Darpan, 12A/80G, or Trust Deed</span>
+              <input type="file" class="hidden" onchange="showToast('Registration document attached')" />
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input id="regPassword" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-coral hover:bg-coral-hover text-white font-semibold text-sm shadow-md shadow-coral/20 transition">
+            Create Account & Continue
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APP SHELL (AFTER LOGIN) ==================== -->
+  <div id="appShell" class="hidden min-h-screen flex bg-slate-50">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-display text-base font-extrabold text-slate-900">HopeBridge</div>
+              <div id="sidebarRoleLabel" class="text-[11px] font-semibold text-brand">Donor Portal</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+        </div>
+
+        <!-- Role-Based Navigation Menu -->
+        <nav id="sidebarNav" class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-180px)]"></nav>
+      </div>
+
+      <!-- User Profile Footer & Logout -->
+      <div class="p-3 border-t border-slate-100 bg-slate-50/70">
+        <div class="flex items-center gap-2.5 p-2 rounded-xl">
+          <div id="sidebarAvatar" class="w-9 h-9 rounded-full bg-brand-100 text-brand font-bold text-xs flex items-center justify-center shrink-0">HS</div>
+          <div class="min-w-0">
+            <div id="sidebarUserName" class="text-xs font-bold text-slate-900 truncate">Harini Selvam</div>
+            <div id="sidebarUserEmail" class="text-[10px] text-slate-500 truncate">harini@hopebridge.in</div>
+          </div>
+        </div>
+        <button onclick="logout()" class="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top App Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <h1 id="pageTitle" class="font-display text-lg sm:text-xl font-bold text-slate-900 truncate">Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Search Bar -->
+          <div class="hidden md:flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-xl border border-slate-200/70 w-64">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input type="text" placeholder="Search NGOs, campaigns..." class="bg-transparent text-xs w-full focus:outline-none text-slate-700" />
+          </div>
+
+          <!-- Notifications Dropdown -->
+          <div class="relative">
+            <button onclick="toggleNotifications()" class="relative p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+              <svg class="w-4.5 h-4.5 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-coral"></span>
+            </button>
+            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50">
+              <div class="text-xs font-bold text-slate-900 pb-2 border-b border-slate-100">Notifications</div>
+              <div class="divide-y divide-slate-100 text-xs mt-1">
+                <div class="py-2.5"><div class="font-semibold text-slate-800">Chennai Flood Relief updated</div><div class="text-slate-500 text-[11px]">78% of ₹15L goal reached · 12m ago</div></div>
+                <div class="py-2.5"><div class="font-semibold text-slate-800">New NGO Verification pending</div><div class="text-slate-500 text-[11px]">Kaveri Shelter Initiative · 1h ago</div></div>
+                <div class="py-2.5"><div class="font-semibold text-slate-800">Volunteer drive confirmed</div><div class="text-slate-500 text-[11px]">Marina Cleanup · Sunday 6:30 AM</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role Badge + Avatar -->
+          <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <span id="topbarRoleBadge" class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-50 text-brand border border-brand-100">Donor</span>
+            <div id="topbarAvatar" class="w-8 h-8 rounded-full bg-coral-100 text-coral font-bold text-xs flex items-center justify-center">HS</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <main id="pageContainer" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto fade-in">
+        <!-- Rendered by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MODALS ==================== -->
+  <!-- Donate Modal -->
+  <div id="donateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand">Verified NGO · 80G Eligible</span>
+          <h3 id="donateModalTitle" class="font-display text-lg font-bold text-slate-900 mt-1">Donate to Campaign</h3>
+          <p id="donateModalNgo" class="text-xs text-slate-500"></p>
+        </div>
+        <button onclick="closeModal('donateModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">✕</button>
+      </div>
+      <div class="mt-4 space-y-4 text-xs">
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl">
+          <button id="donTypeMoney" onclick="setDonateType('money')" class="py-2 rounded-lg font-semibold bg-white text-slate-900 shadow-xs">Money (₹)</button>
+          <button id="donTypeItems" onclick="setDonateType('items')" class="py-2 rounded-lg font-semibold text-slate-500">Essential Items</button>
+        </div>
+        <div id="donMoneySection" class="space-y-3">
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="setDonAmt(500)" class="py-2 rounded-lg border border-slate-200 hover:border-brand font-semibold">₹500</button>
+            <button onclick="setDonAmt(1500)" class="py-2 rounded-lg border border-brand bg-brand-50 text-brand font-semibold">₹1,500</button>
+            <button onclick="setDonAmt(5000)" class="py-2 rounded-lg border border-slate-200 hover:border-brand font-semibold">₹5,000</button>
+            <button onclick="setDonAmt(10000)" class="py-2 rounded-lg border border-slate-200 hover:border-brand font-semibold">₹10,000</button>
+          </div>
+          <input id="donAmountInput" type="number" value="1500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-brand" />
+          <div class="flex gap-2 text-[11px]">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">UPI</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">Card</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">NetBanking</span>
+          </div>
+        </div>
+        <div id="donItemsSection" class="hidden space-y-2.5">
+          <input id="donItemsDesc" type="text" value="30 Hygiene Kits & 50 Notebooks" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand" placeholder="Items & quantity" />
+          <input type="text" value="Adyar, Chennai · Tomorrow 10 AM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand" placeholder="Pickup location & time" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button onclick="closeModal('donateModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700">Cancel</button>
+          <button onclick="confirmDonation()" class="flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold shadow-sm">Confirm Donation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Campaign Modal -->
+  <div id="campaignModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <form onsubmit="submitNewCampaign(event)" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-3.5 text-xs fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-slate-900">Create New Campaign</h3>
+        <button type="button" onclick="closeModal('campaignModal')" class="text-slate-400 hover:text-slate-700 text-xl">✕</button>
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1">Campaign Title</label>
+        <input id="newCampTitle" required placeholder="e.g., Winter Blankets for Tambaram" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-brand" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Category</label>
+          <select id="newCampCat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option>Food</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Shelter</option>
+            <option>Elderly Care</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Goal Amount (₹)</label>
+          <input id="newCampGoal" type="number" required value="500000" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-700 mb-1">Description</label>
+        <textarea id="newCampDesc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300" placeholder="Impact summary and duration..."></textarea>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeModal('campaignModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-semibold">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand text-white font-semibold">Launch Campaign</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div id="docPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-slate-900" id="docPreviewTitle">NGO Registration Documents</h3>
+        <button onclick="closeModal('docPreviewModal')" class="text-slate-400 hover:text-slate-700 text-xl">✕</button>
+      </div>
+      <div id="docPreviewBody" class="space-y-2.5 text-xs"></div>
+      <button onclick="closeModal('docPreviewModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">Close Preview</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 fade-in">
+    <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <script>
+    // ==================== STATE & SEED DATA ====================
+    const ROLE_META = {
+      admin: { label: 'Administrator', badge: 'Admin', defaultPage: 'admin_dash', name: 'Aravind Menon', email: 'aravind@hopebridge.in', initials: 'AM' },
+      ngo: { label: 'NGO Partner', badge: 'Verified NGO', defaultPage: 'ngo_dash', name: 'Tamil Nadu Care Trust', email: 'caretrust@ngos.in', initials: 'TN' },
+      donor: { label: 'Donor Portal', badge: 'Donor', defaultPage: 'donor_dash', name: 'Harini Selvam', email: 'harini.selvam@hopebridge.in', initials: 'HS' },
+      volunteer: { label: 'Volunteer Hub', badge: 'Volunteer', defaultPage: 'vol_dash', name: 'Karthik Prabhu', email: 'karthik.p@chennai.in', initials: 'KP' },
+      beneficiary: { label: 'Beneficiary Desk', badge: 'Beneficiary', defaultPage: 'ben_dash', name: 'Meenakshi L.', email: 'meenakshi@gmail.com', initials: 'ML' },
+    };
+
+    const NAV_BY_ROLE = {
+      admin: [
+        { id: 'admin_dash', label: 'Admin Dashboard' },
+        { id: 'admin_verify', label: 'NGO Verification' },
+        { id: 'admin_users', label: 'User Management' },
+        { id: 'admin_reports', label: 'Reports & Analytics' },
+      ],
+      ngo: [
+        { id: 'ngo_dash', label: 'NGO Dashboard' },
+        { id: 'ngo_campaigns', label: 'Campaign Management' },
+        { id: 'ngo_requests', label: 'Beneficiary Requests' },
+        { id: 'ngo_collab', label: 'NGO Collaboration' },
+        { id: 'ngo_volunteers', label: 'Volunteer Management' },
+      ],
+      donor: [
+        { id: 'donor_dash', label: 'Donor Dashboard' },
+        { id: 'donor_browse', label: 'Verified Campaigns' },
+        { id: 'donor_history', label: 'Donation History' },
+        { id: 'nearby_map', label: 'Nearby NGO Finder' },
+      ],
+      volunteer: [
+        { id: 'vol_dash', label: 'Volunteer Dashboard' },
+        { id: 'vol_events', label: 'Browse Events' },
+        { id: 'vol_my', label: 'My Participation' },
+        { id: 'nearby_map', label: 'Nearby NGO Finder' },
+      ],
+      beneficiary: [
+        { id: 'ben_dash', label: 'Beneficiary Dashboard' },
+        { id: 'ben_submit', label: 'Submit Request' },
+        { id: 'ben_track', label: 'Track Request Status' },
+        { id: 'nearby_map', label: 'Nearby NGO Finder' },
+      ],
+    };
+
+    const state = {
+      currentRole: null,
+      currentPage: null,
+      user: null,
+      donateCampaign: null,
+      donateType: 'money',
+      mapFilter: 'All',
+      selectedNgoId: 'n1',
+      ngos: [
+        { id: 'n1', name: 'Tamil Nadu Care Trust', reg: 'TN/2019/0412', area: 'Adyar, Chennai', category: 'Food', docs: ['Darpan Certificate.pdf', '12A & 80G Exemption.pdf', 'Audit FY25.pdf'], status: 'Approved', x: 34, y: 64, needs: 'Dry Rations, Tarpaulins, Volunteers' },
+        { id: 'n2', name: 'Vidya Disha Foundation', reg: 'TN/2020/0718', area: 'Guindy, Chennai', category: 'Education', docs: ['Trust Deed.pdf', '12A Certificate.pdf'], status: 'Approved', x: 52, y: 46, needs: 'School Tablets, Notebooks' },
+        { id: 'n3', name: 'Arogya Seva Mission', reg: 'TN/2018/0291', area: 'Tondiarpet, Chennai', category: 'Healthcare', docs: ['Medical License.pdf', 'Darpan ID.pdf'], status: 'Approved', x: 70, y: 24, needs: 'Insulin Cold-Box, Nurses' },
+        { id: 'n4', name: 'Kaveri Shelter Initiative', reg: 'TN/2024/0881', area: 'Tambaram, Chennai', category: 'Shelter', docs: ['Darpan Application.pdf', 'Trust Deed.pdf', 'PAN Card.pdf'], status: 'Pending', x: 22, y: 78, needs: 'Blankets, Cots, Hygiene Kits' },
+        { id: 'n5', name: 'Anbu Elderly Care Home', reg: 'TN/2025/0119', area: 'Mylapore, Chennai', category: 'Elderly Care', docs: ['Society Reg.pdf', 'Audit Report.pdf'], status: 'Pending', x: 64, y: 58, needs: 'Wheelchairs, Monthly Medicines' },
+      ],
+      users: [
+        { id: 'U-101', name: 'Harini Selvam', email: 'harini@hopebridge.in', role: 'Donor', status: 'Active' },
+        { id: 'U-102', name: 'Tamil Nadu Care Trust', email: 'caretrust@ngos.in', role: 'NGO', status: 'Active' },
+        { id: 'U-103', name: 'Karthik Prabhu', email: 'karthik.p@chennai.in', role: 'Volunteer', status: 'Active' },
+        { id: 'U-104', name: 'Meenakshi L.', email: 'meenakshi@gmail.com', role: 'Beneficiary', status: 'Active' },
+        { id: 'U-105', name: 'Suresh Babu', email: 'suresh.b@mail.com', role: 'Donor', status: 'Suspended' },
+      ],
+      campaigns: [
+        { id: 1, title: 'Chennai Flood Relief & Dry Rations', ngo: 'Tamil Nadu Care Trust', category: 'Food', raised: 1170000, goal: 1500000, donors: 412, desc: 'Providing 1,500 family ration kits across South Chennai.' },
+        { id: 2, title: 'Digital Kits for Govt School Students', ngo: 'Vidya Disha Foundation', category: 'Education', raised: 480000, goal: 600000, donors: 198, desc: 'Equipping Class 10–12 students with tablets and books.' },
+        { id: 3, title: 'Mobile Health Camps — North Chennai', ngo: 'Arogya Seva Mission', category: 'Healthcare', raised: 310000, goal: 500000, donors: 124, desc: 'Free diabetes screening, eye checkups & medicines.' },
+      ],
+      donations: [
+        { id: 'HB-9041', campaign: 'Chennai Flood Relief & Dry Rations', ngo: 'Tamil Nadu Care Trust', type: 'Money (UPI)', amount: '₹1,500', date: '18 Dec 2026', status: 'Completed' },
+        { id: 'HB-8992', campaign: 'Digital Kits for Govt School Students', ngo: 'Vidya Disha Foundation', type: 'Essential Items', amount: '25 Notebooks', date: '04 Dec 2026', status: 'Completed' },
+      ],
+      requests: [
+        { id: 'REQ-301', beneficiary: 'Meenakshi L.', category: 'Healthcare', urgency: 'High', desc: 'Monthly insulin supply and blood sugar test strips in Mylapore.', doc: 'Prescription.pdf', status: 'Under Review', ngo: 'Arogya Seva Mission' },
+        { id: 'REQ-284', beneficiary: 'Lakshmi Narayanan', category: 'Education', urgency: 'Medium', desc: 'Higher secondary tuition fee support and textbooks.', doc: 'IncomeCert.pdf', status: 'Accepted', ngo: 'Vidya Disha Foundation' },
+        { id: 'REQ-270', beneficiary: 'Ravi Kumar', category: 'Food', urgency: 'High', desc: 'Emergency ration kit for family of 4 after flood waterlogging.', doc: 'RationCard.pdf', status: 'Completed', ngo: 'Tamil Nadu Care Trust' },
+      ],
+      events: [
+        { id: 'EV-1', title: 'Marina Beach Cleanup & Awareness', ngo: 'Tamil Nadu Care Trust', date: '28 Dec 2026 · 6:30 AM', loc: 'Marina Beach, Chennai', skills: 'Coordination, Outreach', joined: true, status: 'Confirmed' },
+        { id: 'EV-2', title: 'Weekend Coding Mentorship', ngo: 'Vidya Disha Foundation', date: '04 Jan 2027 · 10:00 AM', loc: 'Guindy, Chennai', skills: 'Teaching, Python/Web', joined: false, status: 'Open' },
+        { id: 'EV-3', title: 'Free Health Camp Registration Desk', ngo: 'Arogya Seva Mission', date: '11 Jan 2027 · 8:00 AM', loc: 'Tondiarpet, Chennai', skills: 'Data Entry, First Aid', joined: false, status: 'Open' },
+      ],
+      volunteerApps: [
+        { id: 'VA-1', name: 'Karthik Prabhu', event: 'Marina Beach Cleanup', skills: 'Logistics', status: 'Approved' },
+        { id: 'VA-2', name: 'Divya Krishnan', event: 'Marina Beach Cleanup', skills: 'First Aid', status: 'Pending' },
+        { id: 'VA-3', name: 'Praveen Raj', event: 'Health Camp Desk', skills: 'Tamil/English', status: 'Pending' },
+      ],
+    };
+
+    // ==================== AUTH HANDLERS ====================
+    function setAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('authTabLogin').className = `py-2.5 text-sm font-semibold rounded-lg transition ${isLogin ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`;
+      document.getElementById('authTabRegister').className = `py-2.5 text-sm font-semibold rounded-lg transition ${!isLogin ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`;
+    }
+
+    function toggleNgoRegFields() {
+      const role = document.getElementById('regRole').value;
+      document.getElementById('ngoExtraFields').classList.toggle('hidden', role !== 'ngo');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('loginRole').value;
+      const email = document.getElementById('loginEmail').value;
+      enterApp(role, { ...ROLE_META[role], email });
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const role = document.getElementById('regRole').value;
+      const name = document.getElementById('regName').value || ROLE_META[role].name;
+      const email = document.getElementById('regEmail').value;
+      const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      if (role === 'ngo') {
+        const ngoName = document.getElementById('regNgoName').value || name;
+        state.ngos.unshift({
+          id: 'n' + (state.ngos.length + 1),
+          name: ngoName,
+          reg: document.getElementById('regNgoId').value || 'TN/2026/NEW',
+          area: 'Chennai, TN',
+          category: 'Food',
+          docs: ['Uploaded Certificate.pdf'],
+          status: 'Pending',
+          x: 45, y: 50,
+          needs: 'Awaiting Admin Approval'
+        });
+      }
+      enterApp(role, { ...ROLE_META[role], name, email, initials });
+      showToast('Account created successfully!');
+    }
+
+    function demoLogin(role) {
+      enterApp(role, { ...ROLE_META[role] });
+      showToast(`Signed in as ${ROLE_META[role].badge}`);
+    }
+
+    function enterApp(role, userObj) {
+      state.currentRole = role;
+      state.user = userObj;
+      state.currentPage = ROLE_META[role].defaultPage;
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      updateChrome();
+      renderPage();
+    }
+
+    function logout() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+      document.getElementById('notifDropdown').classList.add('hidden');
+      showToast('Logged out safely');
+    }
+
+    // ==================== SHELL & NAVIGATION ====================
+    function updateChrome() {
+      const meta = ROLE_META[state.currentRole];
+      document.getElementById('sidebarRoleLabel').textContent = meta.label;
+      document.getElementById('sidebarUserName').textContent = state.user.name;
+      document.getElementById('sidebarUserEmail').textContent = state.user.email;
+      document.getElementById('sidebarAvatar').textContent = state.user.initials;
+      document.getElementById('topbarAvatar').textContent = state.user.initials;
+      document.getElementById('topbarRoleBadge').textContent = meta.badge;
+
+      const items = NAV_BY_ROLE[state.currentRole];
+      document.getElementById('sidebarNav').innerHTML = items.map(item => {
+        const active = item.id === state.currentPage;
+        return `<button onclick="navigate('${item.id}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition ${active ? 'bg-brand-50 text-brand border-l-4 border-brand' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
+          <span>${item.label}</span>
+          ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-brand"></span>' : ''}
+        </button>`;
+      }).join('');
+    }
+
+    function navigate(pageId) {
+      state.currentPage = pageId;
+      toggleMobileSidebar(false);
+      updateChrome();
+      renderPage();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('mobileBackdrop');
+      sidebar.classList.toggle('-translate-x-full', !open);
+      backdrop.classList.toggle('hidden', !open);
+    }
+
+    function toggleNotifications() {
+      document.getElementById('notifDropdown').classList.toggle('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function badge(text) {
+      const map = {
+        'Approved': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Completed': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Active': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Accepted': 'bg-teal-50 text-brand border-teal-200',
+        'Confirmed': 'bg-teal-50 text-brand border-teal-200',
+        'Pending': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Under Review': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Submitted': 'bg-blue-50 text-blue-700 border-blue-200',
+        'Rejected': 'bg-rose-50 text-rose-700 border-rose-200',
+        'Suspended': 'bg-rose-50 text-rose-700 border-rose-200',
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${map[text] || 'bg-slate-100 text-slate-700 border-slate-200'}">${text}</span>`;
+    }
+
+    function kpi(label, val, sub, tone='brand') {
+      const cls = tone === 'coral' ? 'text-coral' : tone === 'slate' ? 'text-slate-900' : 'text-brand';
+      return `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="text-xs font-medium text-slate-500">${label}</div>
+        <div class="font-display text-2xl font-extrabold ${cls} mt-1">${val}</div>
+        <div class="text-[11px] text-slate-400 mt-1">${sub}</div>
+      </div>`;
+    }
+
+    // ==================== PAGE RENDERER ====================
+    function renderPage() {
+      const p = state.currentPage;
+      const el = document.getElementById('pageContainer');
+      const titleMap = {
+        admin_dash: 'Administrator Dashboard', admin_verify: 'NGO Verification', admin_users: 'User Management', admin_reports: 'Reports & Analytics',
+        ngo_dash: 'NGO Dashboard', ngo_campaigns: 'Campaign Management', ngo_requests: 'Beneficiary Requests', ngo_collab: 'NGO Collaboration', ngo_volunteers: 'Volunteer Management',
+        donor_dash: 'Donor Dashboard', donor_browse: 'Verified NGOs & Campaigns', donor_history: 'Donation History',
+        vol_dash: 'Volunteer Dashboard', vol_events: 'Browse Events in Chennai', vol_my: 'My Participation',
+        ben_dash: 'Beneficiary Dashboard', ben_submit: 'Submit Assistance Request', ben_track: 'Track Request Status',
+        nearby_map: 'Nearby NGO Finder — Chennai',
+      };
+      document.getElementById('pageTitle').textContent = titleMap[p] || 'Dashboard';
+
+      // ---------- ADMIN ----------
+      if (p === 'admin_dash') {
+        const pending = state.ngos.filter(n => n.status === 'Pending').length;
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${kpi('Total Verified NGOs', state.ngos.filter(n=>n.status==='Approved').length + 139, 'Darpan & 12A checked', 'brand')}
+              ${kpi('Pending Approvals', pending, 'Action required', 'coral')}
+              ${kpi('Total Donations', '₹48.2 L', '+18% this quarter', 'brand')}
+              ${kpi('Active Volunteers', '6,420', 'Chennai & Tamil Nadu', 'slate')}
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-display text-base font-bold">Recent Platform Activity</h2>
+                <button onclick="navigate('admin_verify')" class="text-xs font-semibold text-brand hover:underline">Review Queue →</button>
+              </div>
+              <div class="divide-y divide-slate-100 text-xs">
+                <div class="py-3 flex justify-between"><span><strong>Kaveri Shelter Initiative</strong> uploaded registration packet</span><span class="text-slate-400">15m ago</span></div>
+                <div class="py-3 flex justify-between"><span><strong>Harini Selvam</strong> donated ₹1,500 to Chennai Flood Relief</span><span class="text-slate-400">1h ago</span></div>
+                <div class="py-3 flex justify-between"><span><strong>Tamil Nadu Care Trust</strong> completed request #REQ-270</span><span class="text-slate-400">3h ago</span></div>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'admin_verify') {
+        el.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100">
+              <h2 class="font-display text-base font-bold">NGO Verification Queue</h2>
+              <p class="text-xs text-slate-500">Preview uploaded certificates and approve or reject NGO registrations.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                  <tr><th class="px-5 py-3">NGO Name</th><th class="px-5 py-3">Reg. No</th><th class="px-5 py-3">Area</th><th class="px-5 py-3">Documents</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-right">Actions</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.ngos.map(n => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-5 py-4 font-bold text-slate-900">${n.name}</td>
+                      <td class="px-5 py-4 font-mono text-slate-500">${n.reg}</td>
+                      <td class="px-5 py-4 text-slate-600">${n.area}</td>
+                      <td class="px-5 py-4"><button onclick="previewDocs('${n.id}')" class="text-brand font-semibold hover:underline">Preview (${n.docs.length})</button></td>
+                      <td class="px-5 py-4">${badge(n.status)}</td>
+                      <td class="px-5 py-4 text-right space-x-1.5 whitespace-nowrap">
+                        ${n.status === 'Pending' ? `
+                          <button onclick="setNgoStatus('${n.id}','Approved')" class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold">Approve</button>
+                          <button onclick="setNgoStatus('${n.id}','Rejected')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-semibold">Reject</button>
+                        ` : '<span class="text-slate-400">Reviewed</span>'}
+                      </td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'admin_users') {
+        el.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100"><h2 class="font-display text-base font-bold">Platform Users</h2></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                  <tr><th class="px-5 py-3">User</th><th class="px-5 py-3">Email</th><th class="px-5 py-3">Role</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-right">Toggle</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.users.map(u => `
+                    <tr>
+                      <td class="px-5 py-3.5 font-semibold text-slate-900">${u.name}</td>
+                      <td class="px-5 py-3.5 text-slate-500">${u.email}</td>
+                      <td class="px-5 py-3.5">${u.role}</td>
+                      <td class="px-5 py-3.5">${badge(u.status)}</td>
+                      <td class="px-5 py-3.5 text-right">
+                        <button onclick="toggleUser('${u.id}')" class="px-3 py-1.5 rounded-lg border text-[11px] font-semibold ${u.status==='Active' ? 'border-rose-200 text-rose-600 hover:bg-rose-50' : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'}">
+                          ${u.status==='Active' ? 'Suspend' : 'Activate'}
+                        </button>
+                      </td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'admin_reports') {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${kpi('Donations Collected', '₹48.2 L', '+24% YoY', 'brand')}
+              ${kpi('Campaign Success Rate', '86%', '18 active drives', 'coral')}
+              ${kpi('Requests Fulfilled', '94.2%', 'Across 5 districts', 'slate')}
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+              <h2 class="font-display text-base font-bold">Sector-Wise Impact & Funding</h2>
+              ${[
+                { label: 'Food & Flood Relief', pct: 88, color: 'bg-brand' },
+                { label: 'Education & Digital Kits', pct: 76, color: 'bg-teal-500' },
+                { label: 'Healthcare & Camps', pct: 64, color: 'bg-coral' },
+                { label: 'Shelter & Elderly Care', pct: 52, color: 'bg-slate-700' },
+              ].map(b => `
+                <div class="text-xs">
+                  <div class="flex justify-between font-semibold mb-1.5"><span>${b.label}</span><span>${b.pct}%</span></div>
+                  <div class="h-3 rounded-full bg-slate-100 overflow-hidden"><div class="h-full ${b.color} rounded-full" style="width:${b.pct}%"></div></div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+        return;
+      }
+
+      // ---------- NGO ----------
+      if (p === 'ngo_dash') {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${kpi('Active Campaigns', state.campaigns.length, '2 high priority', 'brand')}
+              ${kpi('Funds Raised', '₹19.6 L', '80G receipted', 'brand')}
+              ${kpi('Pending Requests', state.requests.filter(r=>r.status==='Under Review').length, 'Needs action', 'coral')}
+              ${kpi('Volunteers', '86', 'Chennai events', 'slate')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button onclick="document.getElementById('campaignModal').classList.remove('hidden')" class="p-5 rounded-2xl bg-brand text-white text-left shadow-md hover:bg-brand-hover transition">
+                <div class="text-xs text-teal-100">Quick Action</div>
+                <div class="font-display text-base font-bold mt-1">+ Create New Campaign</div>
+                <p class="text-xs text-teal-100/90 mt-1">Launch a fundraising or item drive.</p>
+              </button>
+              <button onclick="navigate('ngo_requests')" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brand text-left transition">
+                <div class="text-xs text-coral font-semibold">Review Queue</div>
+                <div class="font-display text-base font-bold mt-1">Beneficiary Requests</div>
+                <p class="text-xs text-slate-500 mt-1">Accept, complete, or transfer cases.</p>
+              </button>
+              <button onclick="navigate('ngo_collab')" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brand text-left transition">
+                <div class="text-xs text-brand font-semibold">Partner Network</div>
+                <div class="font-display text-base font-bold mt-1">NGO Collaboration</div>
+                <p class="text-xs text-slate-500 mt-1">Share stock with verified NGOs.</p>
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'ngo_campaigns') {
+        el.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs text-slate-500">Manage your active fundraising and relief campaigns.</p>
+              <button onclick="document.getElementById('campaignModal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shadow-sm">+ Create Campaign</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${state.campaigns.map(c => campaignCard(c, false)).join('')}</div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'ngo_requests') {
+        el.innerHTML = `
+          <div class="space-y-4">
+            ${state.requests.map(r => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-1 max-w-xl">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold text-brand">${r.id}</span>
+                    ${badge(r.status)}
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-coral-50 text-coral">${r.urgency} Priority</span>
+                  </div>
+                  <div class="text-sm font-bold text-slate-900">${r.beneficiary} — ${r.category}</div>
+                  <p class="text-xs text-slate-600">${r.desc}</p>
+                  <div class="text-[11px] text-slate-400">Document: ${r.doc} · Assigned: ${r.ngo}</div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <button onclick="updateReqStatus('${r.id}','Accepted')" class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold">Accept</button>
+                  <button onclick="updateReqStatus('${r.id}','Completed')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Complete</button>
+                  <button onclick="transferReq('${r.id}')" class="px-3 py-1.5 rounded-lg bg-coral-50 text-coral border border-coral-100 font-semibold">Transfer NGO</button>
+                  <button onclick="updateReqStatus('${r.id}','Rejected')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-semibold">Reject</button>
+                </div>
+              </div>`).join('')}
+          </div>`;
+        return;
+      }
+
+      if (p === 'ngo_collab') {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${state.ngos.filter(n => n.status === 'Approved').map(n => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-sm font-bold text-slate-900">${n.name}</h3>
+                  ${badge('Approved')}
+                </div>
+                <p class="text-xs text-slate-500">${n.area} · ${n.category}</p>
+                <div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-700"><strong>Needs:</strong> ${n.needs}</div>
+                <div class="flex gap-2">
+                  <button onclick="showToast('Shared 40 relief kits with ${n.name}')" class="flex-1 py-2 rounded-lg bg-brand text-white text-xs font-semibold">Share Resources</button>
+                  <button onclick="showToast('Opened transfer dialog with ${n.name}')" class="flex-1 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Transfer Case</button>
+                </div>
+              </div>`).join('')}
+          </div>`;
+        return;
+      }
+
+      if (p === 'ngo_volunteers') {
+        el.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100"><h2 class="font-display text-base font-bold">Volunteer Applications</h2></div>
+            <div class="divide-y divide-slate-100 text-xs">
+              ${state.volunteerApps.map(v => `
+                <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-slate-900">${v.name}</div>
+                    <div class="text-slate-500">${v.event} · Skill: ${v.skills}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${badge(v.status)}
+                    <button onclick="approveVol('${v.id}','Approved')" class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold">Approve</button>
+                    <button onclick="approveVol('${v.id}','Completed')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold">Mark Attended</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+        return;
+      }
+
+      // ---------- DONOR ----------
+      if (p === 'donor_dash') {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${kpi('Total Donated', '₹18,500', 'Across ' + state.donations.length + ' contributions', 'brand')}
+              ${kpi('Campaigns Supported', state.donations.length, '100% verified NGOs', 'coral')}
+              ${kpi('Tax Receipts (80G)', state.donations.length + ' Ready', 'Verified & downloadable', 'slate')}
+            </div>
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-base font-bold">Featured Verified Campaigns</h2>
+              <button onclick="navigate('donor_browse')" class="text-xs font-semibold text-brand hover:underline">Browse All →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${state.campaigns.map(c => campaignCard(c, true)).join('')}</div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'donor_browse') {
+        el.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${state.campaigns.map(c => campaignCard(c, true)).join('')}</div>`;
+        return;
+      }
+
+      if (p === 'donor_history') {
+        el.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="font-display text-base font-bold">My Donation History</h2>
+              <button onclick="navigate('donor_browse')" class="px-3.5 py-2 rounded-xl bg-brand text-white text-xs font-semibold">+ Donate Again</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                  <tr><th class="px-5 py-3">Receipt</th><th class="px-5 py-3">Campaign</th><th class="px-5 py-3">NGO</th><th class="px-5 py-3">Type</th><th class="px-5 py-3">Contribution</th><th class="px-5 py-3">Date</th><th class="px-5 py-3">Status</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.donations.map(d => `
+                    <tr>
+                      <td class="px-5 py-3.5 font-mono font-bold text-brand">${d.id}</td>
+                      <td class="px-5 py-3.5 font-semibold text-slate-900">${d.campaign}</td>
+                      <td class="px-5 py-3.5 text-slate-600">${d.ngo}</td>
+                      <td class="px-5 py-3.5 text-slate-500">${d.type}</td>
+                      <td class="px-5 py-3.5 font-bold text-slate-900">${d.amount}</td>
+                      <td class="px-5 py-3.5 text-slate-500">${d.date}</td>
+                      <td class="px-5 py-3.5">${badge(d.status)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // ---------- VOLUNTEER ----------
+      if (p === 'vol_dash') {
+        const joinedCount = state.events.filter(e => e.joined).length;
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${kpi('Events Joined', joinedCount, 'Chennai Metro', 'brand')}
+              ${kpi('Hours Contributed', joinedCount * 4 + ' hrs', 'Verified impact', 'coral')}
+              ${kpi('Open Drives', state.events.length, 'Weekend shifts', 'slate')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${state.events.map(ev => eventCard(ev)).join('')}</div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'vol_events') {
+        el.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${state.events.map(ev => eventCard(ev)).join('')}</div>`;
+        return;
+      }
+
+      if (p === 'vol_my') {
+        const mine = state.events.filter(e => e.joined);
+        el.innerHTML = mine.length
+          ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${mine.map(ev => eventCard(ev)).join('')}</div>`
+          : `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">You haven't joined any events yet. <button onclick="navigate('vol_events')" class="text-brand font-semibold underline ml-1">Browse Events</button></div>`;
+        return;
+      }
+
+      // ---------- BENEFICIARY ----------
+      if (p === 'ben_dash') {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="bg-gradient-to-r from-brand to-teal-700 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="font-display text-xl font-bold">Need assistance from a verified NGO?</h2>
+                <p class="text-xs text-teal-100 mt-1">Submit your request with supporting documents and track every step live.</p>
+              </div>
+              <button onclick="navigate('ben_submit')" class="px-5 py-2.5 rounded-xl bg-coral hover:bg-coral-hover text-white text-xs font-bold shadow-md">+ New Request</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${kpi('Total Requests', state.requests.length, 'Tracked live', 'brand')}
+              ${kpi('In Progress', state.requests.filter(r=>r.status==='Under Review'||r.status==='Accepted').length, 'Assigned to NGOs', 'coral')}
+              ${kpi('Completed', state.requests.filter(r=>r.status==='Completed').length, 'Support delivered', 'slate')}
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (p === 'ben_submit') {
+        el.innerHTML = `
+          <form onsubmit="submitBenRequest(event)" class="max-w-2xl bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-xs">
+            <h2 class="font-display text-base font-bold text-slate-900">Submit Assistance Request</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Service Category</label>
+                <select id="benCat" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+                  <option>Healthcare</option><option>Food</option><option>Education</option><option>Shelter</option><option>Elderly Care</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Urgency Level</label>
+                <select id="benUrg" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+                  <option>High</option><option>Medium</option><option>Low</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Describe Your Requirement</label>
+              <textarea id="benDesc" required rows="3" placeholder="Explain the help needed and your Chennai locality..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300"></textarea>
+            </div>
+            <label class="block border border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:bg-slate-50">
+              <span class="font-semibold text-brand">Upload Supporting Document (PDF / Image)</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">Medical prescription, ration card, or income certificate</span>
+              <input type="file" class="hidden" onchange="showToast('Supporting document attached')" />
+            </label>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold">Submit Request</button>
+          </form>`;
+        return;
+      }
+
+      if (p === 'ben_track') {
+        const steps = ['Submitted', 'Under Review', 'Accepted', 'Completed'];
+        el.innerHTML = `
+          <div class="space-y-4">
+            ${state.requests.map(r => {
+              const idx = Math.max(0, steps.indexOf(r.status));
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-mono text-xs font-bold text-brand">${r.id}</span>
+                      <span class="ml-2 text-sm font-bold text-slate-900">${r.category} Assistance</span>
+                    </div>
+                    ${badge(r.status)}
+                  </div>
+                  <p class="text-xs text-slate-600">${r.desc} <span class="text-slate-400">· Assigned to ${r.ngo}</span></p>
+                  <div class="grid grid-cols-4 gap-2 pt-2">
+                    ${steps.map((s, i) => `
+                      <div class="space-y-1.5">
+                        <div class="h-2 rounded-full ${i <= idx ? 'bg-brand' : 'bg-slate-200'}"></div>
+                        <div class="text-[11px] font-semibold ${i <= idx ? 'text-brand' : 'text-slate-400'}">${s}</div>
+                      </div>`).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+        return;
+      }
+
+      // ---------- NEARBY NGO MAP ----------
+      if (p === 'nearby_map') {
+        const cats = ['All', 'Food', 'Healthcare', 'Education', 'Shelter', 'Elderly Care'];
+        const list = state.mapFilter === 'All' ? state.ngos : state.ngos.filter(n => n.category === state.mapFilter);
+        const sel = state.ngos.find(n => n.id === state.selectedNgoId) || list[0] || state.ngos[0];
+        el.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${cats.map(c => `<button onclick="setMapFilter('${c}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.mapFilter===c ? 'bg-brand text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">${c}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-8 chennai-map rounded-2xl border border-slate-300 relative min-h-[430px] overflow-hidden shadow-xs">
+                <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-800 shadow-xs">Chennai, Tamil Nadu</div>
+                ${list.map(n => `
+                  <button onclick="selectNgoPin('${n.id}')" style="left:${n.x}%; top:${n.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                    <span class="relative w-9 h-9 rounded-full flex items-center justify-center text-white text-[10px] font-bold shadow-lg ${n.status==='Approved' ? 'bg-brand pin-pulse' : 'bg-coral'} ${sel && sel.id===n.id ? 'ring-4 ring-white scale-110' : ''}">NGO</span>
+                    <span class="mt-1 px-2 py-0.5 rounded-md bg-slate-900/90 text-white text-[10px] font-semibold whitespace-nowrap">${n.name.split(' ')[0]}</span>
+                  </button>`).join('')}
+              </div>
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">${badge(sel.status)}<span class="text-xs font-semibold text-slate-400">${sel.category}</span></div>
+                  <h3 class="font-display text-lg font-bold text-slate-900">${sel.name}</h3>
+                  <p class="text-xs text-slate-500">${sel.area} · Reg: ${sel.reg}</p>
+                  <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100 text-xs">
+                    <div class="font-bold text-brand">Active Needs</div>
+                    <div class="text-slate-700 mt-0.5">${sel.needs}</div>
+                  </div>
+                </div>
+                <button onclick="openDonate(state.campaigns[0])" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold">Support This NGO</button>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function campaignCard(c, showDonate) {
+      const pct = Math.min(100, Math.round((c.raised / c.goal) * 100));
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between">${badge('Approved')}<span class="text-[11px] font-semibold text-slate-400">${c.category}</span></div>
+            <h3 class="font-display text-sm font-bold text-slate-900 mt-3">${c.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${c.ngo}</p>
+            <p class="text-xs text-slate-600 mt-2">${c.desc}</p>
+            <div class="mt-4">
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-brand">₹${(c.raised/100000).toFixed(1)}L raised</span>
+                <span class="text-slate-500">${pct}% of ₹${(c.goal/100000).toFixed(1)}L</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-brand rounded-full" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+          ${showDonate ? `<button onclick="openDonateById(${c.id})" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition">Donate Now</button>` : `<div class="text-[11px] text-slate-400">${c.donors} donors contributed</div>`}
+        </div>`;
+    }
+
+    function eventCard(ev) {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">${badge(ev.joined ? 'Confirmed' : 'Pending')}<span class="text-[11px] text-slate-400">${ev.ngo.split(' ')[0]}</span></div>
+            <h3 class="font-display text-sm font-bold text-slate-900 mt-3">${ev.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${ev.date}</p>
+            <p class="text-xs text-slate-600 mt-1">${ev.loc}</p>
+            <div class="text-[11px] text-brand font-semibold mt-2">Skills: ${ev.skills}</div>
+          </div>
+          <button onclick="toggleJoin('${ev.id}')" class="w-full py-2.5 rounded-xl text-xs font-semibold transition ${ev.joined ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-brand text-white hover:bg-brand-hover'}">
+            ${ev.joined ? 'Cancel Participation' : 'Join Event'}
+          </button>
+        </div>`;
+    }
+
+    // ==================== ACTION HANDLERS ====================
+    function openDonateById(id) {
+      openDonate(state.campaigns.find(c => c.id === id));
+    }
+    function openDonate(c) {
+      state.donateCampaign = c;
+      document.getElementById('donateModalTitle').textContent = c.title;
+      document.getElementById('donateModalNgo').textContent = c.ngo;
+      document.getElementById('donateModal').classList.remove('hidden');
+    }
+    function setDonateType(type) {
+      state.donateType = type;
+      document.getElementById('donMoneySection').classList.toggle('hidden', type !== 'money');
+      document.getElementById('donItemsSection').classList.toggle('hidden', type !== 'items');
+      document.getElementById('donTypeMoney').className = `py-2 rounded-lg font-semibold ${type==='money' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}`;
+      document.getElementById('donTypeItems').className = `py-2 rounded-lg font-semibold ${type==='items' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}`;
+    }
+    function setDonAmt(v) { document.getElementById('donAmountInput').value = v; }
+    function confirmDonation() {
+      const c = state.donateCampaign;
+      const val = state.donateType === 'money' ? Number(document.getElementById('donAmountInput').value || 1500) : 0;
+      const label = state.donateType === 'money' ? `₹${val.toLocaleString('en-IN')}` : document.getElementById('donItemsDesc').value;
+      if (state.donateType === 'money') c.raised += val;
+      c.donors += 1;
+      state.donations.unshift({
+        id: 'HB-' + Math.floor(9100 + Math.random() * 899),
+        campaign: c.title,
+        ngo: c.ngo,
+        type: state.donateType === 'money' ? 'Money (UPI)' : 'Essential Items',
+        amount: label,
+        date: '21 Dec 2026',
+        status: 'Completed'
+      });
+      closeModal('donateModal');
+      showToast(`Thank you! Donation (${label}) recorded.`);
+      if (state.currentRole === 'donor') navigate('donor_history');
+    }
+
+    function submitNewCampaign(e) {
+      e.preventDefault();
+      state.campaigns.unshift({
+        id: Date.now(),
+        title: document.getElementById('newCampTitle').value,
+        ngo: state.user.name,
+        category: document.getElementById('newCampCat').value,
+        raised: 0,
+        goal: Number(document.getElementById('newCampGoal').value || 500000),
+        donors: 0,
+        desc: document.getElementById('newCampDesc').value || 'Community support campaign in Chennai.'
+      });
+      closeModal('campaignModal');
+      showToast('New campaign launched!');
+      renderPage();
+    }
+
+    function setNgoStatus(id, status) {
+      const n = state.ngos.find(x => x.id === id);
+      if (n) n.status = status;
+      showToast(`${n.name} marked as ${status}`);
+      renderPage();
+    }
+
+    function previewDocs(id) {
+      const n = state.ngos.find(x => x.id === id);
+      document.getElementById('docPreviewTitle').textContent = `${n.name} — Documents`;
+      document.getElementById('docPreviewBody').innerHTML = n.docs.map(d =>
+        `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between"><span class="font-medium">${d}</span><span class="text-brand font-semibold">PDF Ready</span></div>`
+      ).join('');
+      document.getElementById('docPreviewModal').classList.remove('hidden');
+    }
+
+    function toggleUser(id) {
+      const u = state.users.find(x => x.id === id);
+      if (u) u.status = u.status === 'Active' ? 'Suspended' : 'Active';
+      showToast(`${u.name} is now ${u.status}`);
+      renderPage();
+    }
+
+    function updateReqStatus(id, status) {
+      const r = state.requests.find(x => x.id === id);
+      if (r) r.status = status;
+      showToast(`Request ${id} updated to ${status}`);
+      renderPage();
+    }
+
+    function transferReq(id) {
+      const r = state.requests.find(x => x.id === id);
+      if (r) { r.ngo = 'Vidya Disha Foundation'; r.status = 'Accepted'; }
+      showToast(`Request ${id} transferred to Vidya Disha Foundation`);
+      renderPage();
+    }
+
+    function approveVol(id, status) {
+      const v = state.volunteerApps.find(x => x.id === id);
+      if (v) v.status = status;
+      showToast(`${v.name} marked ${status}`);
+      renderPage();
+    }
+
+    function toggleJoin(id) {
+      const ev = state.events.find(x => x.id === id);
+      ev.joined = !ev.joined;
+      showToast(ev.joined ? `Joined "${ev.title}"` : `Cancelled RSVP for "${ev.title}"`);
+      renderPage();
+    }
+
+    function submitBenRequest(e) {
+      e.preventDefault();
+      state.requests.unshift({
+        id: 'REQ-' + Math.floor(320 + Math.random() * 80),
+        beneficiary: state.user.name,
+        category: document.getElementById('benCat').value,
+        urgency: document.getElementById('benUrg').value,
+        desc: document.getElementById('benDesc').value,
+        doc: 'UploadedProof.pdf',
+        status: 'Submitted',
+        ngo: 'Matching nearby NGO...'
+      });
+      showToast('Assistance request submitted!');
+      navigate('ben_track');
+    }
+
+    function setMapFilter(c) { state.mapFilter = c; renderPage(); }
+    function selectNgoPin(id) { state.selectedNgoId = id; renderPage(); }
+  </script>
+</body>
+</html>
